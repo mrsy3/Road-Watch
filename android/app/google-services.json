@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "718195387833",
+    "project_id": "roadwatch-babel",
+    "storage_bucket": "roadwatch-babel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:718195387833:android:f9f105dc4f238885c91a68",
+        "android_client_info": {
+          "package_name": "com.example.road_watch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeK6vvCj43o7WzJl593Djemt4M25WMaw4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
