@@ -9,6 +9,7 @@ import 'screens/auth/auth_screen.dart';
 import 'screens/citizen/citizen_home_screen.dart';
 import 'screens/officer/officer_dashboard_screen.dart';
 import 'services/roadwatch_service.dart';
+import 'widgets/loading_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,13 +51,26 @@ class _AuthGateState extends State<AuthGate> {
   final _service = RoadWatchService();
   AppUser? _profile;
   bool _checking = true;
+  bool _loadingComplete = false;
 
   @override
   void initState() {
     super.initState();
     
     _service.testSupabaseConnection();
-    _checkSession();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    // Jalankan loading screen dan check session secara bersamaan
+    await Future.wait([
+      _checkSession(),
+      Future.delayed(const Duration(seconds: 7)), // Minimum 7 detik loading
+    ]);
+    
+    if (mounted) {
+      setState(() => _loadingComplete = true);
+    }
   }
 
   Future<void> _checkSession() async {
@@ -76,13 +90,8 @@ class _AuthGateState extends State<AuthGate> {
 
   @override
   Widget build(BuildContext context) {
-    if (_checking) {
-      return const Scaffold(
-        backgroundColor: AppTheme.primarySlate,
-        body: Center(
-          child: CircularProgressIndicator(color: AppTheme.safetyAmber),
-        ),
-      );
+    if (!_loadingComplete) {
+      return const LoadingScreen();
     }
 
     if (_profile == null) {

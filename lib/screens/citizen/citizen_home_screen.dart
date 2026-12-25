@@ -64,19 +64,33 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
         onRefresh: _loadReports,
         child: CustomScrollView(
           slivers: [
-            // Header Slate
+            // Header dengan gradien modern cerah
             SliverToBoxAdapter(
               child: Container(
                 padding: EdgeInsets.fromLTRB(
                   16,
                   MediaQuery.of(context).padding.top + 14,
                   16,
-                  20,
+                  24,
                 ),
-                decoration: const BoxDecoration(
-                  color: AppTheme.primarySlate,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xFF667EEA),
+                      Color(0xFF764BA2),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   borderRadius:
-                      BorderRadius.vertical(bottom: Radius.circular(24)),
+                      const BorderRadius.vertical(bottom: Radius.circular(32)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF667EEA).withOpacity(0.3),
+                      blurRadius: 20,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,15 +98,25 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
                     Row(
                       children: [
                         Container(
-                          width: 40,
-                          height: 40,
+                          width: 48,
+                          height: 48,
                           decoration: BoxDecoration(
-                            color: AppTheme.safetyAmber,
-                            borderRadius: BorderRadius.circular(12),
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFF093FB), Color(0xFFF5576C)],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFF093FB).withOpacity(0.4),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
                           child: const Icon(
                             Icons.add_road_rounded,
-                            color: AppTheme.primarySlate,
+                            color: Colors.white,
+                            size: 28,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -104,51 +128,66 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
                                 'RoadWatch',
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.5,
                                 ),
                               ),
                               Text(
-                                'Kepulauan Bangka Belitung',
+                                '✨ Kepulauan Bangka Belitung',
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 12,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        IconButton(
-                          onPressed: widget.onLogout,
-                          tooltip: 'Keluar',
-                          icon: const Icon(Icons.logout, color: Colors.white),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: IconButton(
+                            onPressed: widget.onLogout,
+                            tooltip: 'Keluar',
+                            icon: const Icon(Icons.logout, 
+                              color: Colors.white, size: 22),
+                          ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
-                    // Region Filter Dropdown
+                    const SizedBox(height: 16),
+                    // Region Filter Dropdown dengan desain modern
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.3),
+                          width: 1.5,
+                        ),
                       ),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
                           value: _selectedRegion,
                           isExpanded: true,
-                          dropdownColor: AppTheme.primarySlate,
-                          iconEnabledColor: AppTheme.safetyAmber,
+                          dropdownColor: const Color(0xFF667EEA),
+                          iconEnabledColor: Colors.white,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 13),
+                              color: Colors.white, 
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600),
                           items: BabelRegions.list
                               .map((r) => DropdownMenuItem(
                                     value: r,
                                     child: Row(
                                       children: [
                                         const Icon(Icons.location_on,
-                                            color: AppTheme.safetyAmber,
-                                            size: 16),
+                                            color: Colors.white,
+                                            size: 18),
                                         const SizedBox(width: 8),
                                         Text(r),
                                       ],
@@ -178,14 +217,14 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
                   children: [
                     Row(
                       children: [
-                        _statCard('Total', '$total', AppTheme.primarySlate,
+                        _statCard('Total', '$total', const Color(0xFF667EEA),
                             Icons.assignment_outlined),
                         const SizedBox(width: 10),
                         _statCard('Diproses', '$diproses',
-                            AppTheme.statusProcessText, Icons.timelapse),
+                            const Color(0xFFF093FB), Icons.timelapse),
                         const SizedBox(width: 10),
                         _statCard('Selesai', '$selesai',
-                            AppTheme.statusDoneText, Icons.check_circle_outline),
+                            const Color(0xFF10B981), Icons.check_circle_outline),
                       ],
                     ),
                     const SizedBox(height: 14),
@@ -202,7 +241,14 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
                               child: ChoiceChip(
                                 label: Text(cat),
                                 selected: active,
-                                selectedColor: AppTheme.primarySlate,
+                                selectedColor: const Color(0xFF667EEA),
+                                backgroundColor: Colors.white,
+                                side: BorderSide(
+                                  color: active 
+                                      ? const Color(0xFF667EEA) 
+                                      : AppTheme.borderLight,
+                                  width: 1.5,
+                                ),
                                 labelStyle: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
@@ -333,9 +379,9 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: AppTheme.safetyAmber,
-        foregroundColor: AppTheme.primarySlate,
-        elevation: 4,
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.white,
+        elevation: 0,
         onPressed: () async {
           final created = await Navigator.push<bool>(
             context,
@@ -343,20 +389,41 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
           );
           if (created == true) _loadReports();
         },
-        icon: const Icon(Icons.camera_alt_rounded, size: 22),
-        label: const Text(
-          'Lapor Jalan',
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 15,
-            letterSpacing: 0.3,
+        label: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFFF093FB), Color(0xFFF5576C)],
+            ),
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFFF093FB).withOpacity(0.5),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.camera_alt_rounded, size: 22),
+              const SizedBox(width: 8),
+              const Text(
+                'Lapor Jalan',
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 15,
+                  letterSpacing: 0.3,
+                ),
+              ),
+            ],
           ),
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tabIndex,
         backgroundColor: Colors.white,
-        indicatorColor: AppTheme.safetyAmber.withValues(alpha: 0.25),
+        indicatorColor: const Color(0xFF667EEA).withOpacity(0.2),
         onDestinationSelected: (idx) {
           setState(() => _tabIndex = idx);
           _loadReports();
@@ -364,11 +431,11 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
+              selectedIcon: Icon(Icons.home, color: Color(0xFF667EEA)),
               label: 'Beranda'),
           NavigationDestination(
               icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long),
+              selectedIcon: Icon(Icons.receipt_long, color: Color(0xFF667EEA)),
               label: 'Laporan Saya'),
         ],
       ),
@@ -378,12 +445,28 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
   Widget _statCard(String label, String value, Color color, IconData icon) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppTheme.borderLight, width: 1),
-          boxShadow: AppTheme.cardShadow,
+          gradient: LinearGradient(
+            colors: [
+              color.withOpacity(0.1),
+              color.withOpacity(0.05),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: color.withOpacity(0.3), 
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.15),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,29 +477,38 @@ class _CitizenHomeScreenState extends State<CitizenHomeScreen> {
                 Text(
                   value,
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 28,
                     fontWeight: FontWeight.w900,
                     color: color,
                     height: 1,
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      colors: [color, color.withOpacity(0.7)],
+                    ),
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: color.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
-                  child: Icon(icon, size: 20, color: color),
+                  child: Icon(icon, size: 22, color: Colors.white),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: AppTheme.textMuted,
-                fontWeight: FontWeight.w600,
+                color: color.withOpacity(0.8),
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

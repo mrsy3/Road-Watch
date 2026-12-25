@@ -11,6 +11,21 @@ class AppTheme {
   static const Color amberLight = Color(0xFFFBBF24);
   static const Color amberDark = Color(0xFFD97706);
   
+  // Modern Bright Colors - Untuk desain cerah dan modern
+  static const Color modernBlue = Color(0xFF3B82F6);
+  static const Color modernBlueLighter = Color(0xFF60A5FA);
+  static const Color modernBlueLight = Color(0xFFDCEEFF);
+  static const Color modernPurple = Color(0xFF8B5CF6);
+  static const Color modernPurpleLight = Color(0xFFEDE9FE);
+  static const Color modernPink = Color(0xFFEC4899);
+  static const Color modernPinkLight = Color(0xFFFCE7F3);
+  static const Color modernOrange = Color(0xFFF97316);
+  static const Color modernOrangeLight = Color(0xFFFFEDD5);
+  static const Color modernTeal = Color(0xFF14B8A6);
+  static const Color modernTealLight = Color(0xFFCCFBF1);
+  static const Color modernGreen = Color(0xFF10B981);
+  static const Color modernGreenLight = Color(0xFFD1FAE5);
+  
   // Surface & Background
   static const Color surfaceBg = Color(0xFFF8FAFC);
   static const Color surfaceWhite = Colors.white;
@@ -45,6 +60,56 @@ class AppTheme {
 
   static const LinearGradient amberGradient = LinearGradient(
     colors: [amberDark, safetyAmber, amberLight],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  // Modern Bright Gradients
+  static const LinearGradient modernGradient1 = LinearGradient(
+    colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient modernGradient2 = LinearGradient(
+    colors: [Color(0xFFF093FB), Color(0xFFF5576C)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient modernGradient3 = LinearGradient(
+    colors: [Color(0xFF4FACFE), Color(0xFF00F2FE)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient modernGradient4 = LinearGradient(
+    colors: [Color(0xFFFD746C), Color(0xFFFF9068)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient modernGradient5 = LinearGradient(
+    colors: [Color(0xFF43E97B), Color(0xFF38F9D7)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient modernLoginGradient = LinearGradient(
+    colors: [
+      Color(0xFFFFEFBA),
+      Color(0xFFFFFFFF),
+    ],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const LinearGradient modernHomeGradient = LinearGradient(
+    colors: [
+      Color(0xFF667EEA),
+      Color(0xFF764BA2),
+      Color(0xFFF093FB),
+    ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
