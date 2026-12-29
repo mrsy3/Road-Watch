@@ -10,7 +10,7 @@ class LoadingScreen extends StatefulWidget {
   const LoadingScreen({
     super.key,
     this.child,
-    this.duration = const Duration(seconds: 7),
+    this.duration = const Duration(seconds: 5),
   });
 
   @override
@@ -87,9 +87,8 @@ class _LoadingScreenState extends State<LoadingScreen>
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              AppTheme.primarySlate,
-              AppTheme.darkSlate,
-              Color(0xFF0A0F1A),
+              Color(0xFF0284C7), // Ocean Blue
+              Color(0xFF005691), // Deep Marine
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -139,14 +138,14 @@ class _LoadingScreenState extends State<LoadingScreen>
           top: 100 + (index * 200.0),
           right: -50 + (math.sin(_rotationController.value * 2 * math.pi + index) * 30),
           child: Opacity(
-            opacity: 0.05,
+            opacity: 0.08,
             child: Container(
               width: 200,
               height: 200,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppTheme.safetyAmber,
+                  color: Colors.white,
                   width: 2,
                 ),
               ),
@@ -183,7 +182,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: AppTheme.safetyAmber.withOpacity(0.3),
+                        color: Colors.white.withOpacity(0.3),
                         width: 3,
                       ),
                     ),
@@ -204,39 +203,40 @@ class _LoadingScreenState extends State<LoadingScreen>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: AppTheme.safetyAmber.withOpacity(0.2),
+                        color: Colors.white.withOpacity(0.2),
                         width: 2,
                       ),
                     ),
                   ),
                 ),
 
-                // Logo container dengan gradient
+                // Logo container dengan gambar
                 Container(
                   width: 90,
                   height: 90,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [
-                        AppTheme.safetyAmber,
-                        AppTheme.amberLight,
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: Colors.white,
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.safetyAmber.withOpacity(0.5),
+                        color: Colors.white.withOpacity(0.5),
                         blurRadius: 30,
                         spreadRadius: 5,
                       ),
                     ],
                   ),
-                  child: const Icon(
-                    Icons.remove_red_eye_rounded,
-                    size: 45,
-                    color: AppTheme.primarySlate,
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/Road_watch.jpeg',
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(
+                          Icons.remove_red_eye_rounded,
+                          size: 45,
+                          color: Color(0xFF0284C7),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ],
@@ -251,32 +251,24 @@ class _LoadingScreenState extends State<LoadingScreen>
   Widget _buildAppName() {
     return FadeTransition(
       opacity: _scaleAnimation,
-      child: Column(
+      child: const Column(
         children: [
-          ShaderMask(
-            shaderCallback: (bounds) => const LinearGradient(
-              colors: [
-                AppTheme.safetyAmber,
-                AppTheme.amberLight,
-              ],
-            ).createShader(bounds),
-            child: const Text(
-              'RoadWatch',
-              style: TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-                letterSpacing: 2,
-              ),
+          Text(
+            'RoadWatch',
+            style: TextStyle(
+              fontSize: 36,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
+              letterSpacing: 2,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
+          SizedBox(height: 8),
+          Text(
             'Kepulauan Bangka Belitung',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: AppTheme.safetyAmber,
+              color: Color(0xFFE0F2FE),
               letterSpacing: 1.5,
             ),
           ),
@@ -299,7 +291,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                   Container(
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppTheme.slateLight.withOpacity(0.3),
+                      color: Colors.white.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -310,16 +302,11 @@ class _LoadingScreenState extends State<LoadingScreen>
                       child: Container(
                         height: 4,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              AppTheme.safetyAmber,
-                              AppTheme.amberLight,
-                            ],
-                          ),
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(2),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.safetyAmber.withOpacity(0.5),
+                              color: Colors.white.withOpacity(0.5),
                               blurRadius: 8,
                             ),
                           ],
@@ -335,7 +322,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: AppTheme.textLight,
+                  color: Color(0xFFE0F2FE),
                   letterSpacing: 0.5,
                 ),
               ),
@@ -359,7 +346,7 @@ class _LoadingScreenState extends State<LoadingScreen>
               'Laporkan Kerusakan Jalan',
               style: TextStyle(
                 fontSize: 12,
-                color: AppTheme.textLight,
+                color: Color(0xFFE0F2FE),
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -368,7 +355,7 @@ class _LoadingScreenState extends State<LoadingScreen>
               'Bersama Kita Jaga Infrastruktur',
               style: TextStyle(
                 fontSize: 11,
-                color: AppTheme.textMuted,
+                color: Color(0xFFBAE6FD),
                 fontWeight: FontWeight.w300,
               ),
             ),
@@ -387,7 +374,7 @@ class ArcPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = AppTheme.safetyAmber
+      ..color = Colors.white
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -404,7 +391,7 @@ class ArcPainter extends CustomPainter {
         startAngle,
         sweepAngle,
         false,
-        paint..color = AppTheme.safetyAmber.withOpacity(0.7 - (i * 0.2)),
+        paint..color = Colors.white.withOpacity(0.7 - (i * 0.2)),
       );
     }
   }

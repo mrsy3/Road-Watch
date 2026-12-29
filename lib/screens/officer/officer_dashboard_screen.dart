@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/app_models.dart';
 import '../../services/roadwatch_service.dart';
+import '../../widgets/quick_view_modal.dart';
 import '../shared/report_detail_screen.dart';
 
 class OfficerDashboardScreen extends StatefulWidget {
@@ -210,9 +211,12 @@ class _OfficerDashboardScreenState extends State<OfficerDashboardScreen> {
                       final r = _tasks[i];
                       return Card(
                         margin: const EdgeInsets.only(bottom: 12),
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
+                        child: InkWell(
+                          onTap: () => QuickViewModal.show(context, r),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
@@ -263,6 +267,7 @@ class _OfficerDashboardScreenState extends State<OfficerDashboardScreen> {
                             ],
                           ),
                         ),
+                      ),
                       );
                     },
                   ),

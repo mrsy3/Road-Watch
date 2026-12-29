@@ -12,6 +12,14 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
+  // Palet Ocean Blue
+  static const Color _primary = Color(0xFF0284C7);
+  static const Color _gradientStart = Color(0xFF0F4C81);
+  static const Color _subtitle = Color(0xFFE0F2FE);
+  static const Color _tabInactiveBg = Color(0xFFEBF5FF);
+  static const Color _tabInactiveText = Color(0xFF64748B);
+  static const Color _borderDefault = Color(0xFFCBD5E1);
+
   final _service = RoadWatchService();
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
@@ -69,6 +77,28 @@ class _AuthScreenState extends State<AuthScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 
+  InputDecoration _inputDecoration({
+    required String label,
+    required IconData icon,
+    Widget? suffixIcon,
+  }) {
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon, color: _primary),
+      suffixIcon: suffixIcon,
+      filled: true,
+      fillColor: Colors.white,
+      enabledBorder: border(_borderDefault),
+      focusedBorder: border(_primary, 2),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,9 +106,8 @@ class _AuthScreenState extends State<AuthScreen> {
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color(0xFFFFEFBA),
-              Color(0xFFFFFFFF),
-              Color(0xFFE0F2FE),
+              _gradientStart,
+              _primary,
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -90,70 +119,65 @@ class _AuthScreenState extends State<AuthScreen> {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  // Logo & Brand Header dengan desain modern cerah
+                  // Logo & Brand Header dengan desain Ocean Blue
                   Hero(
                     tag: 'app_logo',
                     child: Container(
                       width: 100,
                       height: 100,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF667EEA).withOpacity(0.4),
+                            color: _primary.withOpacity(0.4),
                             blurRadius: 30,
                             offset: const Offset(0, 15),
                             spreadRadius: 5,
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.add_road_rounded,
-                        size: 50,
-                        color: Colors.white,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30),
+                        child: Image.asset(
+                          'assets/images/Road_watch.jpeg',
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(
+                              Icons.add_road_rounded,
+                              size: 50,
+                              color: _primary,
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 24),
-                  ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-                    ).createShader(bounds),
-                    child: const Text(
-                      'RoadWatch Babel',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.5,
-                      ),
+                  const Text(
+                    'RoadWatch Babel',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.5,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFF667EEA).withOpacity(0.15),
-                          const Color(0xFF764BA2).withOpacity(0.15),
-                        ],
-                      ),
+                      color: Colors.white.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(25),
                       border: Border.all(
-                        color: const Color(0xFF667EEA).withOpacity(0.3),
+                        color: Colors.white.withOpacity(0.3),
                         width: 1.5,
                       ),
                     ),
                     child: const Text(
                       '🌟 Platform Pelaporan Jalan • Kep. Bangka Belitung',
                       style: TextStyle(
-                        color: Color(0xFF667EEA),
+                        color: _subtitle,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),
@@ -162,19 +186,15 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: 40),
 
-                  // Form Card dengan glass morphism effect
+                  // Form Card (putih)
                   Container(
                     padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(30),
-                      border: Border.all(
-                        color: Colors.white.withOpacity(0.5),
-                        width: 2,
-                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF667EEA).withOpacity(0.15),
+                          color: _primary.withOpacity(0.15),
                           blurRadius: 40,
                           offset: const Offset(0, 15),
                           spreadRadius: 5,
@@ -184,16 +204,11 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                      // Toggle Masuk / Daftar dengan gradien modern
+                      // Toggle Masuk / Daftar
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              const Color(0xFFE0F2FE).withOpacity(0.5),
-                              const Color(0xFFFFEFBA).withOpacity(0.5),
-                            ],
-                          ),
+                          color: _tabInactiveBg,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
@@ -210,12 +225,9 @@ class _AuthScreenState extends State<AuthScreen> {
                       if (!_isLogin) ...[
                         TextField(
                           controller: _nameCtrl,
-                          decoration: InputDecoration(
-                            labelText: 'Nama Lengkap',
-                            prefixIcon: Icon(Icons.person_outline, 
-                              color: const Color(0xFF667EEA)),
-                            filled: true,
-                            fillColor: Colors.white,
+                          decoration: _inputDecoration(
+                            label: 'Nama Lengkap',
+                            icon: Icons.person_outline,
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -223,32 +235,27 @@ class _AuthScreenState extends State<AuthScreen> {
                       TextField(
                         controller: _emailCtrl,
                         keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          labelText: 'Email',
-                          prefixIcon: Icon(Icons.email_outlined,
-                            color: const Color(0xFF667EEA)),
-                          filled: true,
-                          fillColor: Colors.white,
+                        decoration: _inputDecoration(
+                          label: 'Email',
+                          icon: Icons.email_outlined,
                         ),
                       ),
                       const SizedBox(height: 14),
                       TextField(
                         controller: _passCtrl,
                         obscureText: _obscure,
-                        decoration: InputDecoration(
-                          labelText: 'Password',
-                          prefixIcon: Icon(Icons.lock_outline,
-                            color: const Color(0xFF667EEA)),
+                        decoration: _inputDecoration(
+                          label: 'Password',
+                          icon: Icons.lock_outline,
                           suffixIcon: IconButton(
-                            icon: Icon(_obscure
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                                color: const Color(0xFF667EEA)),
+                            icon: Icon(
+                                _obscure
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: _primary),
                             onPressed: () =>
                                 setState(() => _obscure = !_obscure),
                           ),
-                          filled: true,
-                          fillColor: Colors.white,
                         ),
                       ),
 
@@ -259,7 +266,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF667EEA),
+                            color: _primary,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -268,7 +275,6 @@ class _AuthScreenState extends State<AuthScreen> {
                           children: [
                             _roleChip('masyarakat', 'Masyarakat'),
                             _roleChip('petugas', 'Petugas'),
-                            _roleChip('admin', 'Admin'),
                           ],
                         ),
                         if (_selectedRole == 'petugas') ...[
@@ -279,7 +285,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                color: const Color(0xFF667EEA).withOpacity(0.3),
+                                color: _borderDefault,
                                 width: 1.5,
                               ),
                             ),
@@ -304,13 +310,11 @@ class _AuthScreenState extends State<AuthScreen> {
                       const SizedBox(height: 24),
                       Container(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-                          ),
+                          color: _primary,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF667EEA).withOpacity(0.4),
+                              color: _primary.withOpacity(0.4),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -366,17 +370,12 @@ class _AuthScreenState extends State<AuthScreen> {
           curve: Curves.easeInOut,
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            gradient: active 
-                ? const LinearGradient(
-                    colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-                  )
-                : null,
-            color: active ? null : Colors.transparent,
+            color: active ? _primary : _tabInactiveBg,
             borderRadius: BorderRadius.circular(12),
             boxShadow: active
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF667EEA).withOpacity(0.3),
+                      color: _primary.withOpacity(0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -387,7 +386,7 @@ class _AuthScreenState extends State<AuthScreen> {
           child: Text(
             label,
             style: TextStyle(
-              color: active ? Colors.white : AppTheme.textMuted,
+              color: active ? Colors.white : _tabInactiveText,
               fontWeight: FontWeight.w700,
               fontSize: 15,
               letterSpacing: 0.3,
@@ -403,16 +402,14 @@ class _AuthScreenState extends State<AuthScreen> {
     return ChoiceChip(
       label: Text(label),
       selected: active,
-      selectedColor: const Color(0xFF667EEA),
+      selectedColor: _primary,
       backgroundColor: Colors.white,
       side: BorderSide(
-        color: active 
-            ? const Color(0xFF667EEA) 
-            : AppTheme.borderLight,
+        color: active ? _primary : AppTheme.borderLight,
         width: 1.5,
       ),
       labelStyle: TextStyle(
-        color: active ? Colors.white : AppTheme.textMuted,
+        color: active ? Colors.white : _tabInactiveText,
         fontWeight: FontWeight.w600,
       ),
       onSelected: (_) => setState(() => _selectedRole = value),

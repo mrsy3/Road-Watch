@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Primary Colors - Dark Slate/Navy untuk keselamatan & profesionalisme
-  static const Color primarySlate = Color(0xFF1E293B);
+  // Primary Colors - Ocean Blue Theme (Deep Marine Blue)
+  static const Color primaryOcean = Color(0xFF0284C7); // Deep Ocean Blue
+  static const Color primaryOceanDark = Color(0xFF0369A1); // Darker Ocean
+  static const Color primaryOceanDeep = Color(0xFF005691); // Deep Marine
+  static const Color navyText = Color(0xFF0F172A); // Dark Navy untuk text
+  static const Color navyTextLight = Color(0xFF1E293B); // Navy Light
+  
+  // Legacy compatibility (mapping ke ocean blue)
+  static const Color primarySlate = Color(0xFF0F172A);
   static const Color darkSlate = Color(0xFF0F172A);
   static const Color slateLight = Color(0xFF334155);
   
@@ -11,18 +18,18 @@ class AppTheme {
   static const Color amberLight = Color(0xFFFBBF24);
   static const Color amberDark = Color(0xFFD97706);
   
-  // Modern Bright Colors - Untuk desain cerah dan modern
-  static const Color modernBlue = Color(0xFF3B82F6);
-  static const Color modernBlueLighter = Color(0xFF60A5FA);
-  static const Color modernBlueLight = Color(0xFFDCEEFF);
-  static const Color modernPurple = Color(0xFF8B5CF6);
-  static const Color modernPurpleLight = Color(0xFFEDE9FE);
-  static const Color modernPink = Color(0xFFEC4899);
-  static const Color modernPinkLight = Color(0xFFFCE7F3);
-  static const Color modernOrange = Color(0xFFF97316);
-  static const Color modernOrangeLight = Color(0xFFFFEDD5);
-  static const Color modernTeal = Color(0xFF14B8A6);
-  static const Color modernTealLight = Color(0xFFCCFBF1);
+  // Ocean Blue Palette - Untuk UI Modern
+  static const Color oceanBlue = Color(0xFF0284C7); // Primary Ocean
+  static const Color oceanBlueLight = Color(0xFF0EA5E9); // Light Ocean
+  static const Color oceanBlueBright = Color(0xFF0077B6); // Bright Ocean
+  static const Color oceanBgVeryLight = Color(0xFFEBF5FF); // Background Total
+  static const Color oceanBgLight = Color(0xFFF0F9FF); // Background Diproses
+  static const Color oceanBgSoft = Color(0xFFE0F2FE); // Background Selesai/Aqua
+  static const Color oceanBorder = Color(0xFFBAE6FD); // Border soft
+  
+  // Modern Teal-Aqua untuk status selesai
+  static const Color modernTeal = Color(0xFF0D9488);
+  static const Color modernTealLight = Color(0xFFE0F7FA);
   static const Color modernGreen = Color(0xFF10B981);
   static const Color modernGreenLight = Color(0xFFD1FAE5);
   
@@ -51,9 +58,9 @@ class AppTheme {
   static const Color statusWaitText = Color(0xFFB45309);
   static const Color statusWaitIcon = Color(0xFFF59E0B);
 
-  // Gradient untuk header & background
+  // Gradient untuk header & background - OCEAN BLUE THEME
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [darkSlate, primarySlate],
+    colors: [primaryOceanDeep, primaryOcean],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -64,40 +71,53 @@ class AppTheme {
     end: Alignment.bottomRight,
   );
 
-  // Modern Bright Gradients
+  // Ocean Blue Gradients - Professional & Modern
+  static const LinearGradient oceanGradient = LinearGradient(
+    colors: [Color(0xFF0284C7), Color(0xFF0369A1)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient oceanGradientHeader = LinearGradient(
+    colors: [Color(0xFF0284C7), Color(0xFF005691)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient oceanGradientBright = LinearGradient(
+    colors: [Color(0xFF0284C7), Color(0xFF0077B6)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient oceanGradientFAB = LinearGradient(
+    colors: [Color(0xFF0284C7), Color(0xFF0077B6)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  // Legacy gradients - diubah ke Ocean Blue
   static const LinearGradient modernGradient1 = LinearGradient(
-    colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
+    colors: [Color(0xFF0284C7), Color(0xFF0369A1)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient modernGradient2 = LinearGradient(
-    colors: [Color(0xFFF093FB), Color(0xFFF5576C)],
+    colors: [Color(0xFF0284C7), Color(0xFF0077B6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient modernGradient3 = LinearGradient(
-    colors: [Color(0xFF4FACFE), Color(0xFF00F2FE)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient modernGradient4 = LinearGradient(
-    colors: [Color(0xFFFD746C), Color(0xFFFF9068)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient modernGradient5 = LinearGradient(
-    colors: [Color(0xFF43E97B), Color(0xFF38F9D7)],
+    colors: [Color(0xFF0EA5E9), Color(0xFF06B6D4)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient modernLoginGradient = LinearGradient(
     colors: [
-      Color(0xFFFFEFBA),
+      Color(0xFFE0F2FE),
       Color(0xFFFFFFFF),
     ],
     begin: Alignment.topCenter,
@@ -106,9 +126,8 @@ class AppTheme {
 
   static const LinearGradient modernHomeGradient = LinearGradient(
     colors: [
-      Color(0xFF667EEA),
-      Color(0xFF764BA2),
-      Color(0xFFF093FB),
+      Color(0xFF0284C7),
+      Color(0xFF0369A1),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -119,14 +138,14 @@ class AppTheme {
       useMaterial3: true,
       scaffoldBackgroundColor: surfaceBg,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: primarySlate,
-        primary: primarySlate,
+        seedColor: primaryOcean,
+        primary: primaryOcean,
         secondary: safetyAmber,
         surface: surfaceWhite,
         brightness: Brightness.light,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: primarySlate,
+        backgroundColor: primaryOcean,
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
@@ -159,7 +178,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: primarySlate, width: 2),
+          borderSide: const BorderSide(color: primaryOcean, width: 2),
         ),
         labelStyle: const TextStyle(
           color: textSecondary,
@@ -201,6 +220,11 @@ class AppTheme {
             fontSize: 14,
           ),
         ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: primaryOcean,
+        circularTrackColor: oceanBgSoft,
+        linearTrackColor: oceanBgSoft,
       ),
     );
   }

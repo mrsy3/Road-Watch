@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/app_models.dart';
 import '../../services/roadwatch_service.dart';
+import '../../widgets/quick_view_modal.dart';
 import '../shared/report_detail_screen.dart';
 
 class AdminPanelScreen extends StatefulWidget {
@@ -119,9 +120,12 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                       final r = _reports[i];
                       return Card(
                         margin: const EdgeInsets.only(bottom: 12),
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
+                        child: InkWell(
+                          onTap: () => QuickViewModal.show(context, r),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
@@ -170,6 +174,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                             ],
                           ),
                         ),
+                      ),
                       );
                     },
                   )
